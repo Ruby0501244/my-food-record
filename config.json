@@ -1,0 +1,141 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "src": "src/pages/Home.tsx"
+    },
+    {
+      "path": "/records",
+      "src": "src/pages/Records.tsx"
+    },
+    {
+      "path": "/add",
+      "src": "src/pages/AddRecord.tsx"
+    },
+    {
+      "path": "/stats",
+      "src": "src/pages/Stats.tsx"
+    },
+    {
+      "path": "/tags",
+      "src": "src/pages/Tags.tsx"
+    }
+  ],
+  "components": [
+    {
+      "name": "AppHeader",
+      "src": "src/components/AppHeader.tsx",
+      "route": "/preview/app-header"
+    },
+    {
+      "name": "ConfirmModal",
+      "src": "src/components/ConfirmModal.tsx",
+      "route": "/preview/confirm-modal"
+    },
+    {
+      "name": "EmptyState",
+      "src": "src/components/EmptyState.tsx",
+      "route": "/preview/empty-state"
+    },
+    {
+      "name": "FoodCard",
+      "src": "src/components/FoodCard.tsx",
+      "route": "/preview/food-card"
+    },
+    {
+      "name": "FoodGridTile",
+      "src": "src/components/FoodGridTile.tsx",
+      "route": "/preview/food-grid-tile"
+    },
+    {
+      "name": "ImageUploader",
+      "src": "src/components/ImageUploader.tsx",
+      "route": "/preview/image-uploader"
+    },
+    {
+      "name": "QuickActions",
+      "src": "src/components/QuickActions.tsx",
+      "route": "/preview/quick-actions"
+    },
+    {
+      "name": "RankingList",
+      "src": "src/components/RankingList.tsx",
+      "route": "/preview/ranking-list"
+    },
+    {
+      "name": "RatingPicker",
+      "src": "src/components/RatingPicker.tsx",
+      "route": "/preview/rating-picker"
+    },
+    {
+      "name": "RecentList",
+      "src": "src/components/RecentList.tsx",
+      "route": "/preview/recent-list"
+    },
+    {
+      "name": "RecordDetailModal",
+      "src": "src/components/RecordDetailModal.tsx",
+      "route": "/preview/record-detail-modal"
+    },
+    {
+      "name": "SegmentedToggle",
+      "src": "src/components/SegmentedToggle.tsx",
+      "route": "/preview/segmented-toggle"
+    },
+    {
+      "name": "SourceRatioCard",
+      "src": "src/components/SourceRatioCard.tsx",
+      "route": "/preview/source-ratio-card"
+    },
+    {
+      "name": "StarRating",
+      "src": "src/components/StarRating.tsx",
+      "route": "/preview/star-rating"
+    },
+    {
+      "name": "StatBarChart",
+      "src": "src/components/StatBarChart.tsx",
+      "route": "/preview/stat-bar-chart"
+    },
+    {
+      "name": "StatsCards",
+      "src": "src/components/StatsCards.tsx",
+      "route": "/preview/stats-cards"
+    },
+    {
+      "name": "TagChip",
+      "src": "src/components/TagChip.tsx",
+      "route": "/preview/tag-chip"
+    },
+    {
+      "name": "TagFilterBar",
+      "src": "src/components/TagFilterBar.tsx",
+      "route": "/preview/tag-filter-bar"
+    },
+    {
+      "name": "TagManageRow",
+      "src": "src/components/TagManageRow.tsx",
+      "route": "/preview/tag-manage-row"
+    },
+    {
+      "name": "TagSelector",
+      "src": "src/components/TagSelector.tsx",
+      "route": "/preview/tag-selector"
+    },
+    {
+      "name": "TagTabs",
+      "src": "src/components/TagTabs.tsx",
+      "route": "/preview/tag-tabs"
+    },
+    {
+      "name": "TodayPickCard",
+      "src": "src/components/TodayPickCard.tsx",
+      "route": "/preview/today-pick-card"
+    },
+    {
+      "name": "TrendChart",
+      "src": "src/components/TrendChart.tsx",
+      "route": "/preview/trend-chart"
+    }
+  ]
+}
