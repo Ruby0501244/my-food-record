@@ -1,23 +1,50 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CameraIcon, XIcon } from 'lucide-react';
+import { toast } from 'sonner';
 
 interface ImageUploaderProps {
   value?: string;
   onChange?: (url: string) => void;
+  onProcessingChange?: (isProcessing: boolean) => void;
 }
 
 function ImageUploader({
   value = '',
   onChange = () => {},
+  onProcessingChange = () => {},
 }: ImageUploaderProps) {
   const [preview, setPreview] = useState(value);
+  const readerRef = useRef<FileReader | null>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const url = URL.createObjectURL(file);
-      setPreview(url);
-      onChange(url);
+      readerRef.current?.abort();
+      const reader = new FileReader();
+      readerRef.current = reader;
+      onProcessingChange(true);
+
+      reader.onload = () => {
+        if (readerRef.current !== reader) return;
+        const dataUrl = typeof reader.result === 'string' ? reader.result : '';
+        setPreview(dataUrl);
+        onChange(dataUrl);
+      };
+
+      reader.onerror = () => {
+        if (readerRef.current !== reader) return;
+        setPreview('');
+        onChange('');
+        toast.error('图片读取失败，请重新选择');
+      };
+
+      reader.onloadend = () => {
+        if (readerRef.current !== reader) return;
+        readerRef.current = null;
+        onProcessingChange(false);
+      };
+
+      reader.readAsDataURL(file);
     }
   };
 

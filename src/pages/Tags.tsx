@@ -3,8 +3,8 @@ import AppHeader from '../components/AppHeader';
 import TagTabs from '../components/TagTabs';
 import TagManageRow from '../components/TagManageRow';
 import ConfirmModal from '../components/ConfirmModal';
-import { tags } from '../data/mockData';
-import { Tag } from '../types';
+import { useFoodData } from '../context/FoodDataContext';
+import type { Tag } from '../types';
 
 const categoryMap: Record<string, string> = {
   '分类标签': 'category',
@@ -15,6 +15,7 @@ const categoryMap: Record<string, string> = {
 };
 
 function Tags() {
+  const { tags } = useFoodData();
   const [activeTab, setActiveTab] = useState('分类标签');
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [tagToDelete, setTagToDelete] = useState<Tag | null>(null);

@@ -4,15 +4,19 @@ import TodayPickCard from '../components/TodayPickCard';
 import StatsCards from '../components/StatsCards';
 import QuickActions from '../components/QuickActions';
 import RecentList from '../components/RecentList';
-import { foodRecords, statsSummary } from '../data/mockData';
+import { useFoodData } from '../context/FoodDataContext';
+import { calculateStats } from '../data/calculateStats';
 
 function Home() {
   const navigate = useNavigate();
-  const [currentPick, setCurrentPick] = useState(foodRecords[0]);
+  const { records } = useFoodData();
+  const { statsSummary } = calculateStats(records);
+  const [currentPick, setCurrentPick] = useState(records[0]);
 
   const handleRefresh = () => {
-    const randomIndex = Math.floor(Math.random() * foodRecords.length);
-    setCurrentPick(foodRecords[randomIndex]);
+    if (records.length === 0) return;
+    const randomIndex = Math.floor(Math.random() * records.length);
+    setCurrentPick(records[randomIndex]);
   };
 
   return (
@@ -27,7 +31,7 @@ function Home() {
       
       <QuickActions />
       
-      <RecentList records={foodRecords} />
+      <RecentList records={records} />
     </div>
   );
 }

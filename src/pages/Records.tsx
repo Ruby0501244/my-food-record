@@ -5,10 +5,11 @@ import FoodCard from '../components/FoodCard';
 import FoodGridTile from '../components/FoodGridTile';
 import EmptyState from '../components/EmptyState';
 import RecordDetailModal from '../components/RecordDetailModal';
-import { foodRecords } from '../data/mockData';
-import { FoodRecord } from '../types';
+import { useFoodData } from '../context/FoodDataContext';
+import type { FoodRecord } from '../types';
 
 function Records() {
+  const { records } = useFoodData();
   const [viewMode, setViewMode] = useState('本周记录');
   const [selectedRecord, setSelectedRecord] = useState<FoodRecord | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,11 +36,11 @@ function Records() {
         />
       </div>
       
-      {foodRecords.length === 0 ? (
+      {records.length === 0 ? (
         <EmptyState />
       ) : viewMode === '本周记录' ? (
         <div className="space-y-6">
-          {foodRecords.map((record) => (
+          {records.map((record) => (
             <FoodCard
               key={record.id}
               record={record}
@@ -49,7 +50,7 @@ function Records() {
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {foodRecords.map((record) => (
+          {records.map((record) => (
             <FoodGridTile
               key={record.id}
               record={record}

@@ -1,6 +1,6 @@
-import { FoodRecord, Tag, StatsSummary, CategoryStat, RankingItem, TrendData } from '../types';
+import type { FoodRecord, Tag } from '../types';
 
-export const tags: Tag[] = [
+export const initialTags: Tag[] = [
   { id: 't1', name: '面包', category: 'category' },
   { id: 't2', name: '甜点', category: 'category' },
   { id: 't3', name: '饮料', category: 'category' },
@@ -39,7 +39,7 @@ export const tags: Tag[] = [
   { id: 't36', name: '泰国', category: 'country' },
 ];
 
-export const foodRecords: FoodRecord[] = [
+export const initialFoodRecords: FoodRecord[] = [
   {
     id: 'r1',
     name: '红烧牛肉面',
@@ -208,57 +208,4 @@ export const foodRecords: FoodRecord[] = [
     address: '昆明市五华区东风西路1号',
     categoryTags: ['云南菜']
   }
-];
-
-export const statsSummary: StatsSummary = {
-  totalRecords: 12,
-  totalShops: 10,
-  totalCities: 6,
-  totalCountries: 1
-};
-
-export const categoryStats: CategoryStat[] = [
-  { category: '中餐-湘菜', count: 1 },
-  { category: '饮料', count: 1 },
-  { category: '日餐', count: 1 },
-  { category: '快餐', count: 1 },
-  { category: '甜点', count: 1 },
-  { category: '西餐', count: 1 },
-  { category: '泰餐', count: 1 },
-  { category: '面包', count: 1 },
-  { category: '法餐', count: 1 },
-  { category: '川菜', count: 1 },
-  { category: '重庆菜', count: 1 },
-  { category: '越南菜', count: 1 },
-  { category: '印度菜', count: 1 },
-  { category: '粤菜', count: 1 },
-  { category: '云南菜', count: 1 }
-];
-
-export const sourceStats = {
-  '外卖': 4,
-  '堂食': 8
-};
-
-export const shopRanking: RankingItem[] = [
-  { name: '西贝莜面村', count: 1 },
-  { name: '星巴克', count: 1 },
-  { name: '寿司郎', count: 1 },
-  { name: '麦当劳', count: 1 },
-  { name: '海底捞', count: 1 }
-];
-
-export const cityRanking: RankingItem[] = [
-  { name: '北京', count: 4 },
-  { name: '上海', count: 2 },
-  { name: '成都', count: 2 },
-  { name: '广州', count: 2 },
-  { name: '深圳', count: 1 }
-];
-
-export const trendData: TrendData[] = [
-  { period: '第1周', count: 3 },
-  { period: '第2周', count: 5 },
-  { period: '第3周', count: 4 },
-  { period: '第4周', count: 2 }
 ];

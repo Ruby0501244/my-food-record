@@ -4,16 +4,18 @@ import { toast } from 'sonner';
 import ImageUploader from '../components/ImageUploader';
 import RatingPicker from '../components/RatingPicker';
 import TagSelector from '../components/TagSelector';
-import { tags } from '../data/mockData';
-import { Rating } from '../types';
+import { useFoodData } from '../context/FoodDataContext';
+import type { FoodRecord, Rating } from '../types';
 
 function AddRecord() {
   const navigate = useNavigate();
+  const { tags, addRecord } = useFoodData();
   const [name, setName] = useState('');
   const [amount, setAmount] = useState('');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [rating, setRating] = useState<Rating>(3);
   const [image, setImage] = useState('');
+  const [isImageProcessing, setIsImageProcessing] = useState(false);
   const [categoryTags, setCategoryTags] = useState<string[]>([]);
   const [sourceTags, setSourceTags] = useState<string[]>([]);
   const [shopName, setShopName] = useState('');
@@ -21,14 +23,40 @@ function AddRecord() {
   const [country, setCountry] = useState('');
   const [address, setAddress] = useState('');
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!name.trim()) {
       toast.error('请输入美食名称');
       return;
     }
 
-    toast.success('记录保存成功！');
-    setTimeout(() => navigate('/records'), 500);
+    if (isImageProcessing) {
+      toast.error('图片正在读取，请稍后再保存');
+      return;
+    }
+
+    const record: FoodRecord = {
+      id: crypto.randomUUID(),
+      name: name.trim(),
+      image,
+      amount: Number.parseFloat(amount) || 0,
+      date,
+      rating,
+      sourceTags,
+      shopName: shopName.trim(),
+      city: city.trim(),
+      country: country.trim(),
+      address: address.trim(),
+      categoryTags,
+    };
+
+    try {
+      await addRecord(record);
+      toast.success('记录保存成功！');
+      setTimeout(() => navigate('/records'), 500);
+    } catch (error) {
+      console.error('保存美食记录失败', error);
+      toast.error('保存失败，请重试');
+    }
   };
 
   return (
@@ -55,7 +83,11 @@ function AddRecord() {
         <div className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">美食图片</label>
-            <ImageUploader value={image} onChange={setImage} />
+            <ImageUploader
+              value={image}
+              onChange={setImage}
+              onProcessingChange={setIsImageProcessing}
+            />
           </div>
           
           <div>

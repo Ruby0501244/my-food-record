@@ -6,9 +6,12 @@ import StatBarChart from '../components/StatBarChart';
 import SourceRatioCard from '../components/SourceRatioCard';
 import RankingList from '../components/RankingList';
 import TrendChart from '../components/TrendChart';
-import { statsSummary, categoryStats, sourceStats, shopRanking, cityRanking, trendData, tags } from '../data/mockData';
+import { useFoodData } from '../context/FoodDataContext';
+import { calculateStats } from '../data/calculateStats';
 
 function Stats() {
+  const { records, tags } = useFoodData();
+  const { statsSummary, categoryStats, sourceStats, shopRanking, cityRanking, trendData } = calculateStats(records);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   return (
