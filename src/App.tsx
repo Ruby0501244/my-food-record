@@ -6,19 +6,23 @@ import Records from "./pages/Records";
 import AddRecord from "./pages/AddRecord";
 import Stats from "./pages/Stats";
 import Tags from "./pages/Tags";
+import BottomTabBar from "./components/BottomTabBar";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/records" element={<Records />} />
-        <Route path="/add" element={<AddRecord />} />
-        <Route path="/stats" element={<Stats />} />
-        <Route path="/tags" element={<Tags />} />
-      </Routes>
+      <main className="pb-[calc(4rem+env(safe-area-inset-bottom))]">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/records" element={<Records />} />
+          <Route path="/add" element={<AddRecord />} />
+          <Route path="/stats" element={<Stats />} />
+          <Route path="/tags" element={<Tags />} />
+        </Routes>
+      </main>
+      <BottomTabBar />
       <Toaster />
     </BrowserRouter>
   </QueryClientProvider>

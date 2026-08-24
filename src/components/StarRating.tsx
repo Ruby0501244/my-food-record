@@ -26,7 +26,7 @@ function StarRating({
       {[1, 2, 3].map((star) => (
         <span
           key={star}
-          className={`${star <= rating ? 'text-yellow-500' : 'text-muted'} ${sizeClasses[size]}`}
+          className={`${star <= rating ? 'text-primary' : 'text-muted'} ${sizeClasses[size]}`}
         >
           ★
         </span>

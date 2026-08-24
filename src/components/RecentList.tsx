@@ -30,7 +30,7 @@ function RecentList({
               <p className="text-sm text-muted-foreground mt-1">{record.shopName}</p>
               <div className="flex items-center gap-1 mt-2">
                 {[...Array(record.rating)].map((_, i) => (
-                  <span key={i} className="text-yellow-500 text-xs">★</span>
+                  <span key={i} className="text-primary text-xs">★</span>
                 ))}
               </div>
             </div>

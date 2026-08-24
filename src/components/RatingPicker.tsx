@@ -16,12 +16,12 @@ function RatingPicker({
   ];
 
   return (
-    <div data-cmp="RatingPicker" className="flex gap-4">
+    <div data-cmp="RatingPicker" className="flex flex-wrap gap-3 sm:flex-nowrap sm:gap-4">
       {options.map((option) => (
         <button
           key={option.value}
           onClick={() => onChange(option.value)}
-          className={`flex items-center gap-2 px-4 py-3 rounded-lg border-2 transition-colors ${
+          className={`flex min-w-0 flex-1 basis-[calc(50%-0.375rem)] items-center justify-center gap-2 px-3 py-3 sm:basis-auto sm:px-4 rounded-lg border-2 transition-colors ${
             value === option.value
               ? 'border-primary bg-primary/10 text-primary'
               : 'border-border bg-card text-muted-foreground hover:border-primary/50'
@@ -29,10 +29,10 @@ function RatingPicker({
         >
           <div className="flex gap-0.5">
             {[...Array(option.value)].map((_, i) => (
-              <span key={i} className="text-yellow-500">★</span>
+              <span key={i} className="text-primary">★</span>
             ))}
           </div>
-          <span className="text-sm font-medium">{option.label}</span>
+          <span className="whitespace-nowrap text-sm font-medium">{option.label}</span>
         </button>
       ))}
     </div>

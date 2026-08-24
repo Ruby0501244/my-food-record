@@ -17,13 +17,12 @@ function FoodGridTile({
       onClick={onClick}
       className="bg-card rounded-xl shadow-custom overflow-hidden hover:shadow-lg transition-shadow cursor-pointer group"
     >
-      <div className="relative">
+      <div>
         <img
           src={record.image}
           alt={record.name}
           className="w-full h-40 object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
       </div>
       
       <div className="p-3">
